@@ -74,12 +74,13 @@ to ensure backwards compatibility with existing user data.
 
 ## Tooling & Scripts
 
-| Command          | Purpose                                |
-| ---------------- | -------------------------------------- |
-| `just build`     | Type-check & build `main.js` bundle    |
-| `just tidy`      | Format all supported files             |
-| `just check`     | Run all static checks                  |
-| `just preflight` | Full preflight checks before commiting |
+| Command          | Purpose                                         |
+| ---------------- | ----------------------------------------------- |
+| `just build`     | Type-check & build `main.js` bundle             |
+| `just tidy`      | Format all supported files                      |
+| `just check`     | Run all static checks                           |
+| `just preflight` | Full preflight checks before commiting          |
+| `just smoke`     | build + check + test, no install (CI runs this) |
 
 - **Bundler**: esbuild targeting ES6, CommonJS output to `main.js`
 - **Externals**: obsidian, electron, @codemirror/\*, @lezer/\*, builtin-modules

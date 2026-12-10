@@ -8,12 +8,12 @@
 #   MISE_OVERRIDE_CONFIG_FILENAMES=.boiler/station.toml mise lock
 
 [tools]
-node = "22"
+node = "26.15.0"
 just = "1.59.0"
 
-# A task tagged "check" is one the factory runs itself on every change and
-# holds the work to. This repository's CI already runs these on every pull
-# request, so none is tagged: each is a command, which a hand runs when it
+# A task tagged "proof" is one the factory runs as a Proof of a pull request's
+# head. This repository gets no Proof: its CI runs `just smoke` on every pull
+# request, so none is tagged. Each is a command, which a hand runs when it
 # chooses, and a Fitter may show a fault with any of them.
 
 # Run by the factory to ready a line; not offered to a hand.
@@ -31,3 +31,7 @@ run = "just check"
 [tasks.test]
 description = "The vitest suite"
 run = "just test"
+
+[tasks.smoke]
+description = "The whole smoke check in one command (type-check, bundle, format, lint, unit tests); run this while iterating"
+run = "just smoke"
