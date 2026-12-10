@@ -24,6 +24,12 @@ test:
 # full preflight: build + check + test
 preflight: build check test
 
+# fast smoke check: type-check and bundle, format and lint, unit tests (no install)
+smoke:
+	npm run build
+	just check
+	just test
+
 # build the plugin
 build: setup
 	npm run build
