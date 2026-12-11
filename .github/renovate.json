@@ -8,23 +8,5 @@
         "config:recommended",
         "github>jheddings/regula:typescript",
         "github>jheddings/regula:boiler"
-    ],
-    "packageRules": [
-        {
-            "description": "The Boiler merges this repository's dependency updates: each one is labeled for an Inspection and for a merge, the merge waits for the verdict, and a low-risk verdict is merged once its checks pass. Renovate opens and rebases the pull requests and merges none of them, so nothing lands without a verdict. This rule is in the repository's own packageRules, which apply after extended presets, so it overrides every automerge rule in regula.",
-            "matchUpdateTypes": [
-                "major",
-                "minor",
-                "patch",
-                "pin",
-                "pinDigest",
-                "digest",
-                "lockFileMaintenance",
-                "rollback",
-                "bump",
-                "replacement"
-            ],
-            "automerge": false
-        }
     ]
 }
