@@ -2,11 +2,5 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "enabled": true,
     "dependencyDashboard": { "enabled": false },
-    "addLabels": ["boiler:inspect", "boiler:merge"],
-    "extends": [
-        "github>jheddings/regula",
-        "config:recommended",
-        "github>jheddings/regula:typescript",
-        "github>jheddings/regula:boiler"
-    ]
+    "addLabels": ["boiler:inspect", "boiler:merge"]
 }
