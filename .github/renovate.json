@@ -2,5 +2,26 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "enabled": true,
     "dependencyDashboard": { "enabled": false },
-    "addLabels": ["boiler:inspect", "boiler:merge"]
+    "addLabels": ["boiler:merge"],
+    "packageRules": [
+        {
+            "description": "Minor and major moves, and changes to what a dependency is, are inspected before the Boiler merges them. A patch on a stable major, a digest update and a lock file refresh are merged once their checks pass, without an Inspection.",
+            "matchUpdateTypes": [
+                "major",
+                "minor",
+                "pin",
+                "pinDigest",
+                "rollback",
+                "bump",
+                "replacement"
+            ],
+            "addLabels": ["boiler:inspect"]
+        },
+        {
+            "description": "A patch on a 0.x major can break as much as a minor, so it is inspected like one.",
+            "matchUpdateTypes": ["patch"],
+            "matchCurrentVersion": "/^[\\^~v]?0\\./",
+            "addLabels": ["boiler:inspect"]
+        }
+    ]
 }
