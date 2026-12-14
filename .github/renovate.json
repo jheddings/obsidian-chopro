@@ -5,7 +5,7 @@
     "addLabels": ["boiler:merge"],
     "packageRules": [
         {
-            "description": "Minor and major moves, and changes to what a dependency is, are inspected before the Boiler merges them. A patch on a stable major, a digest update and a lock file refresh are merged once their checks pass, without an Inspection.",
+            "description": "Minor and major moves, and changes to what a dependency is, are inspected before the Boiler merges them. A patch or digest update on a stable major, and a lock file refresh, are merged once their checks pass, without an Inspection.",
             "matchUpdateTypes": [
                 "major",
                 "minor",
@@ -18,8 +18,8 @@
             "addLabels": ["boiler:inspect"]
         },
         {
-            "description": "A patch on a 0.x major can break as much as a minor, so it is inspected like one.",
-            "matchUpdateTypes": ["patch"],
+            "description": "A patch or digest update on a 0.x version can break as much as a minor, so it is inspected like one. That includes a Go module on a pseudo-version (v0.0.0-...), which Renovate updates as a digest.",
+            "matchUpdateTypes": ["patch", "digest"],
             "matchCurrentVersion": "/^[\\^~v]?0\\./",
             "addLabels": ["boiler:inspect"]
         }
