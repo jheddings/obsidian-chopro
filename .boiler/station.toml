@@ -8,7 +8,7 @@
 #   MISE_OVERRIDE_CONFIG_FILENAMES=.boiler/station.toml mise lock
 
 [tools]
-node = "26.15.0"
+node = "26.15.1"
 just = "1.59.0"
 
 # A task tagged "proof" is one the factory runs as a Proof of a pull request's
