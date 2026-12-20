@@ -9,7 +9,7 @@
 
 [tools]
 node = "26.15.1"
-just = "1.59.0"
+just = "1.60.0"
 
 # A task tagged "proof" is one the factory runs as a Proof of a pull request's
 # head. This repository gets no Proof: its CI runs `just smoke` on every pull
