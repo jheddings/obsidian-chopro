@@ -658,6 +658,19 @@ describe("ChordLine", () => {
 });
 
 describe("ChoproBlock", () => {
+    it.each(["~~~chopro\n~~~", "~~~chopro\n\n~~~", "~~~chopro\nexample\n~~~"])(
+        "preserves tilde fences in %j",
+        (source) => {
+            expect(ChoproBlock.test(source)).toBe(true);
+            expect(ChoproBlock.parse(source).toString()).toBe(source);
+        }
+    );
+
+    it("requires matching opening and closing fences", () => {
+        expect(ChoproBlock.test("~~~chopro\n```")).toBe(false);
+        expect(ChoproBlock.test("```chopro\n~~~")).toBe(false);
+    });
+
     describe("empty blocks", () => {
         it("creates an empty block", () => {
             const block = new ChoproBlock([]);
@@ -805,6 +818,22 @@ describe("ChoproFile", () => {
 
         return file;
     };
+
+    it("leaves other tilde-fenced languages as markdown", () => {
+        const source = "~~~chopro-example\nexample\n~~~";
+        const file = ChoproFile.parse(source);
+        expect(file.blocks).toEqual([new MarkdownBlock(source)]);
+    });
+
+    it("only closes each chopro block with its own fence", () => {
+        const source = "~~~chopro\n```\n~~~\n```chopro\n~~~\n```";
+        const file = ChoproFile.parse(source);
+
+        expect(file.blocks).toHaveLength(2);
+        expect(file.blocks[0]).toBeInstanceOf(ChoproBlock);
+        expect(file.blocks[1]).toBeInstanceOf(ChoproBlock);
+        expect(file.toString()).toBe(source);
+    });
 
     describe("minimal.md", () => {
         let file: ChoproFile;

@@ -745,9 +745,12 @@ export class Frontmatter extends ContentBlock {
  * Represents a block of ChordPro content, containing multiple lines.
  */
 export class ChoproBlock extends ContentBlock {
-    static BLOCK_PATTERN = /^```chopro\n(([\s\S]*)\n)?```$/m;
+    static BLOCK_PATTERN = /^(```|~~~)chopro\n(?:([\s\S]*)\n)?\1$/m;
 
-    constructor(public lines: ChoproLine[]) {
+    constructor(
+        public lines: ChoproLine[],
+        private readonly blockMarker = "```"
+    ) {
         super();
     }
 
@@ -768,11 +771,8 @@ export class ChoproBlock extends ContentBlock {
             throw new Error("Invalid chopro block format");
         }
 
-        if (match[2] === undefined) {
-            return new ChoproBlock([]);
-        }
-
-        return ChoproBlock.parseRaw(match[2]);
+        const lines = match[2] === undefined ? [] : match[2].split("\n");
+        return ChoproBlock.parseLines(lines, match[1]);
     }
 
     /**
@@ -789,7 +789,7 @@ export class ChoproBlock extends ContentBlock {
     /**
      * Parse multiple lines into a ChoproBlock.
      */
-    static parseLines(lines: string[]): ChoproBlock {
+    static parseLines(lines: string[], blockMarker?: string): ChoproBlock {
         const logger = Logger.getLogger("ChoproBlock");
         logger.debug(`Parsing ${lines.length} lines into ChoPro block`);
 
@@ -803,23 +803,18 @@ export class ChoproBlock extends ContentBlock {
             }
         }
 
-        return new ChoproBlock(choproLines);
+        return new ChoproBlock(choproLines, blockMarker);
     }
 
     /**
      * Convert the block to its normalized ChordPro representation.
      */
     toString(): string {
-        let content = "```chopro\n";
-
-        if (this.lines.length > 0) {
-            content += this.lines.map((line) => line.toString()).join("\n");
-            content += "\n```";
-        } else {
-            content += "```";
-        }
-
-        return content;
+        return [
+            this.blockMarker + "chopro",
+            ...this.lines.map((line) => line.toString()),
+            this.blockMarker,
+        ].join("\n");
     }
 }
 
@@ -925,13 +920,7 @@ export class ChoproFile {
         };
 
         const flushChoproBlock = () => {
-            let block: ChoproBlock;
-            if (blockContent.length === 0) {
-                block = new ChoproBlock([]);
-            } else {
-                block = ChoproBlock.parseLines(blockContent);
-            }
-            blocks.push(block);
+            blocks.push(ChoproBlock.parseLines(blockContent, blockMarker));
             blockContent = [];
         };
 
@@ -943,11 +932,13 @@ export class ChoproFile {
                 } else {
                     blockContent.push(line);
                 }
-            } else if (line.startsWith("```chopro")) {
-                flushMarkdownBlock();
-                blockMarker = "```";
             } else {
-                blockContent.push(line);
+                blockMarker = line.match(/^(```|~~~)chopro(?=\s|$)/)?.[1];
+                if (blockMarker) {
+                    flushMarkdownBlock();
+                } else {
+                    blockContent.push(line);
+                }
             }
         }
 
