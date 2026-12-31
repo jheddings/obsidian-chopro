@@ -234,6 +234,18 @@ describe("ChoproTransposer", () => {
         return loadChoproFile(filePath);
     };
 
+    it("transposes a tilde-fenced block without changing its fences or surrounding text", () => {
+        const file = ChoproFile.parse("Before [C]\n~~~chopro\n[C]example\n~~~\nAfter [C]");
+        const transposer = new ChoproTransposer({
+            fromKey: KeyInfo.parse("C"),
+            toKey: KeyInfo.parse("G"),
+        });
+
+        transposer.transpose(file);
+
+        expect(file.toString()).toContain("Before [C]\n~~~chopro\n[G]example\n~~~\nAfter [C]");
+    });
+
     describe("transpose standard.md", () => {
         describe("should transpose standard.md from C to G", () => {
             let file: ChoproFile;
